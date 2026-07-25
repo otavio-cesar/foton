@@ -7,12 +7,12 @@ Landing page e API de orçamento para instalação de carregadores de veículos 
 Produção usa:
 
 - Angular 20 em bucket S3 privado, entregue pelo CloudFront;
-- API .NET 10 em ECS Fargate Spot atrás de um Application Load Balancer;
-- SQLite local à task, com snapshot versionado em S3;
+- API .NET 10 em AWS Lambda, exposta por Function URL privada (`AWS_IAM`) e OAC do CloudFront;
+- um objeto JSON no S3 por orçamento, com gravação condicional e idempotência;
 - Route 53 e certificado ACM para `higgsenergia.com.br`;
-- Terraform com states separados para a camada global e o runtime regional.
+- Terraform modularizado com uma foundation persistente e um único runtime descartável.
 
-O runtime ativo está em `us-east-1`. A separação de states permite evoluir a região e o backend sem misturar o ciclo de vida do domínio e do CloudFront. Enquanto houver SQLite, a API deve executar com no máximo uma task.
+O runtime ativo está em `us-east-1` com `runtime_kind = "lambda"`. A separação de states permite destruir Lambda e reprovisionar ECS — ou fazer o caminho inverso — sem incluir domínio, CloudFront, frontend ou bucket de state no `destroy`.
 
 Kubernetes, EKS, EC2, RDS e Ansible não fazem parte da arquitetura atual nem do caminho planejado e, por isso, não são mantidos neste repositório.
 
@@ -23,17 +23,21 @@ apps/web                     frontend Angular
 src/Foton.Api                API HTTP .NET 10
 src/Foton.Application        casos de uso e contratos
 src/Foton.Domain             entidades e regras de domínio
-src/Foton.Infrastructure     persistência e integrações
+src/Foton.Infrastructure     persistência SQLite usada pelo runtime ECS
+src/Foton.Infrastructure.S3  persistência S3 usada pelo runtime Lambda
+src/Foton.Lambda             handler AWS Lambda
+tests/Foton.Lambda.Tests     testes do handler e da idempotência S3
 deploy/docker                imagens da API e do frontend
 docker-compose.yml           ambiente local integrado
-infra/aws-static-ecs         camada global ativa em produção
-infra/aws-static-ecs-us      runtime regional ativo em produção
+infra/environments/prod      roots foundation e runtime ativos
+infra/modules                módulos edge, static-site, backend-ecs e backend-lambda
+infra/aws-static-ecs*        raízes históricas, mantidas como registro da migração
 infra/terraform-backend      bootstrap do state remoto
 docs/ambiente-local.md       execução e validação local
-docs/plano-migracao-lambda.md plano futuro de Lambda e modularização
+docs/plano-migracao-lambda.md decisão e runbook de alternância
 ```
 
-Os nomes das duas pastas de produção são históricos. Não os use como modelo para novas regiões; a estrutura regional neutra está definida no [plano de migração para Lambda](docs/plano-migracao-lambda.md).
+As raízes históricas não devem mais receber `plan` ou `apply`. Toda operação de produção parte de `infra/environments/prod/foundation` ou `infra/environments/prod/runtime`.
 
 ## Execução local
 
@@ -52,7 +56,7 @@ O volume `foton_sqlite_data` preserva o banco entre reinicializações. Veja tam
 ## Validação
 
 ```powershell
-dotnet build Foton.slnx
+dotnet test tests/Foton.Lambda.Tests/Foton.Lambda.Tests.csproj -c Release
 npm ci --prefix apps/web
 npm run build --prefix apps/web
 docker compose config
@@ -68,10 +72,10 @@ O inventário das stacks e seus limites de responsabilidade está em [infra/READ
 4. aplique exatamente o plano revisado;
 5. rejeite qualquer substituição inesperada de CloudFront, Route 53, ACM, buckets ou runtime.
 
-Remover arquivos Terraform do Git não remove recursos da AWS por si só, mas uma aplicação posterior pode fazê-lo. As stacks ativas foram preservadas integralmente.
+Nunca execute `terraform destroy` na foundation. A troca de arquitetura exige maintenance, `destroy` completo do runtime, confirmação de state vazio, novo `terraform init` e só então o `apply` da arquitetura de destino. A precondition Terraform e o wrapper versionado em `environments/prod/runtime` bloqueiam um plano direto de Lambda para ECS ou vice-versa.
 
-## Próxima evolução
+## Alternância do runtime
 
-A única migração planejada é de ECS/ALB/SQLite para Lambda .NET 10 com um objeto JSON por orçamento no S3. A Lambda será criada em paralelo, habilitada por configuração e validada antes da troca do CloudFront. A modularização do Terraform deve primeiro representar a infraestrutura atual sem recriar recursos e sem fixar `sa-east-1` ou `us-east-1` no código dos módulos.
+Lambda está ativa. O módulo ECS permanece disponível para retorno controlado, mas as duas arquiteturas nunca devem coexistir no state ou ser trocadas em um único `apply`.
 
-Detalhes, fases, rollback e critérios de aceite: [Plano de migração para Lambda e modularização do Terraform](docs/plano-migracao-lambda.md).
+Sequência operacional e critérios de aceite: [Plano de alternância entre ECS e Lambda e modularização do Terraform](docs/plano-migracao-lambda.md).

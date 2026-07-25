@@ -1,0 +1,20 @@
+runtime_kind         = "lambda"
+runtime_region       = "us-east-1"
+resource_name_prefix = "foton-ev-prod-us"
+
+cloudfront_distribution_arn = "arn:aws:cloudfront::045444243386:distribution/E28YWF4XJ727HO"
+lambda_package_path         = "../../../../generated/foton-lambda-20260725-v3.zip"
+lambda_source_code_hash     = "pW8p35hSK9j7YU0P7r3Pb7Fe19LPp9hy5C2wTuWP2Ew="
+
+lambda_handler = "Foton.Lambda::Foton.Lambda.Function::FunctionHandler"
+lambda_runtime = "dotnet10"
+
+gmail_smtp_secret_name = "higgs-ev/prod/gmail-smtp"
+
+# This bucket is part of the disposable runtime.
+quotes_bucket_force_destroy = true
+
+allowed_origins = [
+  "https://higgsenergia.com.br",
+  "https://www.higgsenergia.com.br"
+]

@@ -5,7 +5,7 @@
 - Docker Desktop com Docker Compose;
 - Node.js 24 e npm, para executar o frontend fora de containers;
 - .NET SDK 10, para executar a API fora de containers;
-- Terraform 1.6 ou superior, somente para validar infraestrutura.
+- Terraform 1.10 ou superior, somente para validar infraestrutura.
 
 Ferramentas portáteis podem ficar em `.tools/`. Essa pasta é local, está ignorada pelo Git e não deve ser necessária para entender ou clonar o projeto.
 

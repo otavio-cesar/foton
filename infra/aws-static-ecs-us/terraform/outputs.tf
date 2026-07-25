@@ -1,13 +1,3 @@
-output "frontend_bucket" {
-  description = "Target frontend bucket in us-east-1."
-  value       = aws_s3_bucket.frontend.bucket
-}
-
-output "frontend_bucket_domain_name" {
-  description = "Regional domain used as the future CloudFront origin."
-  value       = aws_s3_bucket.frontend.bucket_regional_domain_name
-}
-
 output "sqlite_bucket" {
   description = "Target SQLite snapshot bucket in us-east-1."
   value       = aws_s3_bucket.sqlite.bucket

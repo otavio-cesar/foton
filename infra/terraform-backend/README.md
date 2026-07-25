@@ -9,13 +9,15 @@ O bootstrap mantém state local porque ele próprio cria o backend. Preserve e p
 
 ## States atuais
 
-- `foton-ev/prod/global-edge/terraform.tfstate`: CloudFront, Route 53 e ACM;
-- `foton-ev/prod/us-runtime/terraform.tfstate`: frontend S3, ALB, ECS, rede e SQLite/S3 em `us-east-1`.
+- `foton-ev/prod/global-edge/terraform.tfstate`: foundation persistente com frontend S3, CloudFront, OACs, modo de manutenção, Route 53 e ACM;
+- `foton-ev/prod/us-runtime/terraform.tfstate`: um único runtime descartável, atualmente Lambda, com Function URL, S3 de orçamentos, IAM, logs e alarmes em `us-east-1`.
+
+A chave `us-runtime` manteve o nome histórico após a modularização. Ela é reutilizada para ECS ou Lambda, sempre depois do `destroy` completo e da confirmação de state vazio; não representa coexistência das duas arquiteturas.
 
 Exemplo de `backend.hcl` local:
 
 ```hcl
-bucket       = "replace-with-state-bucket"
+bucket       = "foton-ev-prod-us-tfstate-045444243386"
 key          = "foton-ev/prod/global-edge/terraform.tfstate"
 region       = "us-east-1"
 encrypt      = true

@@ -1,0 +1,15 @@
+runtime_kind         = "ecs"
+runtime_region       = "us-east-1"
+resource_name_prefix = "foton-ev-prod-us"
+
+api_image         = "otavioc31/foton-api@sha256:097f3eed480b0d2b6ee153d83b14d4ebe41aa3e3c734dd5ba08a411b2c2be55f"
+api_desired_count = 1
+
+# Recreates the previous 08:00–00:00 America/Sao_Paulo operating window.
+schedule_enabled = true
+
+# Keep empty normally. Add the operator public IP as /32 only for direct ALB validation.
+alb_ingress_cidrs = []
+
+# This bucket is part of the disposable runtime.
+snapshot_bucket_force_destroy = true

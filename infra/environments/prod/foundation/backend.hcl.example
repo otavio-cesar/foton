@@ -1,0 +1,5 @@
+bucket       = "foton-ev-prod-us-tfstate-045444243386"
+key          = "foton-ev/prod/global-edge/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true

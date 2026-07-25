@@ -11,6 +11,7 @@ dist/
 *.tfstate
 *.tfstate.*
 *.tfplan
+*.tfplan.guard.json
 *.tfvars
 !*.tfvars.example
 *.pem

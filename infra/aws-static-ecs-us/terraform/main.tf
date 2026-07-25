@@ -16,10 +16,6 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
-data "aws_cloudfront_distribution" "frontend" {
-  id = var.cloudfront_distribution_id
-}
-
 data "aws_iam_policy_document" "ecs_tasks_assume_role" {
   statement {
     actions = ["sts:AssumeRole"]
@@ -82,39 +78,9 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-resource "aws_s3_bucket" "frontend" {
-  bucket_prefix = "${local.name}-web-"
-}
-
-resource "aws_s3_bucket_public_access_block" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
-}
-
-resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
-    }
-  }
-}
-
-resource "aws_s3_bucket_versioning" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-
-  versioning_configuration {
-    status = "Enabled"
-  }
-}
-
 resource "aws_s3_bucket" "sqlite" {
   bucket_prefix = "${local.name}-sqlite-"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_public_access_block" "sqlite" {
@@ -142,31 +108,6 @@ resource "aws_s3_bucket_versioning" "sqlite" {
   versioning_configuration {
     status = "Enabled"
   }
-}
-
-data "aws_iam_policy_document" "frontend_bucket" {
-  statement {
-    actions   = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.frontend.arn}/*"]
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceArn"
-      values   = [data.aws_cloudfront_distribution.frontend.arn]
-    }
-  }
-}
-
-resource "aws_s3_bucket_policy" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-  policy = data.aws_iam_policy_document.frontend_bucket.json
-
-  depends_on = [aws_s3_bucket_public_access_block.frontend]
 }
 
 resource "aws_security_group" "alb" {

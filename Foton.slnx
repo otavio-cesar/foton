@@ -4,5 +4,10 @@
     <Project Path="src/Foton.Application/Foton.Application.csproj" />
     <Project Path="src/Foton.Domain/Foton.Domain.csproj" />
     <Project Path="src/Foton.Infrastructure/Foton.Infrastructure.csproj" />
+    <Project Path="src/Foton.Infrastructure.S3/Foton.Infrastructure.S3.csproj" />
+    <Project Path="src/Foton.Lambda/Foton.Lambda.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Foton.Lambda.Tests/Foton.Lambda.Tests.csproj" />
   </Folder>
 </Solution>

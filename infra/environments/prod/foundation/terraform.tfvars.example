@@ -1,0 +1,19 @@
+foundation_region    = "us-east-1"
+resource_name_prefix = "foton-ev-prod-us"
+
+frontend_bucket_name = "foton-ev-prod-us-web-5140c842bbcb679457c873e950"
+frontend_origin_id   = "frontend-s3-us"
+api_origin_id        = "api-runtime"
+
+custom_domain_names = ["higgsenergia.com.br", "www.higgsenergia.com.br"]
+
+enable_custom_domain = true
+manage_route53_zone  = true
+
+# Current production origin. During a transition, set api_mode to "maintenance"
+# and api_origin to null before destroying the runtime.
+api_mode = "active"
+api_origin = {
+  kind        = "lambda"
+  domain_name = "4p4k73yloznnhbzqhm3poy6hge0hqhwv.lambda-url.us-east-1.on.aws"
+}

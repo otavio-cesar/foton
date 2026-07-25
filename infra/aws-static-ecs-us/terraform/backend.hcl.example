@@ -1,5 +1,5 @@
 bucket         = "replace-with-terraform-state-bucket"
-key            = "foton-ev/prod/us-runtime/terraform.tfstate"
+key            = "foton-ev/prod/retired/aws-static-ecs-us/terraform.tfstate"
 region         = "us-east-1"
 encrypt        = true
 use_lockfile   = true
