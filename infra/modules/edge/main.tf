@@ -34,11 +34,49 @@ resource "aws_cloudfront_origin_access_control" "api_lambda" {
 resource "aws_cloudfront_function" "api_maintenance" {
   name    = "${var.resource_name_prefix}-api-maintenance"
   runtime = "cloudfront-js-2.0"
-  comment = "Returns a deterministic maintenance response while no API runtime exists"
+  comment = "Canonicalizes the public host and returns API maintenance responses when required"
   publish = true
   code    = <<-EOT
+    function queryString(query) {
+      var parts = [];
+
+      for (var name in query) {
+        var values = query[name].multiValue || [query[name]];
+
+        for (var index = 0; index < values.length; index++) {
+          var value = values[index].value;
+          parts.push(encodeURIComponent(name) + (value ? "=" + encodeURIComponent(value) : ""));
+        }
+      }
+
+      return parts.length ? "?" + parts.join("&") : "";
+    }
+
     function handler(event) {
       var request = event.request;
+      var canonicalHost = ${jsonencode(local.root_domain)};
+      var requestHost = request.headers.host ? request.headers.host.value : "";
+
+      if (canonicalHost && requestHost && requestHost !== canonicalHost) {
+        return {
+          statusCode: 301,
+          statusDescription: "Moved Permanently",
+          headers: {
+            "cache-control": { value: "public, max-age=3600" },
+            "location": {
+              value: "https://" + canonicalHost + request.uri + queryString(request.querystring)
+            }
+          }
+        };
+      }
+
+      var maintenance = ${jsonencode(var.api_mode == "maintenance")};
+      var apiPath = request.uri === "/health" || request.uri.indexOf("/api/") === 0;
+
+      if (!maintenance || !apiPath) {
+        return request;
+      }
+
       var allowedOrigins = ${jsonencode(var.allowed_origins)};
       var requestedOrigin = request.headers.origin ? request.headers.origin.value : "";
       var responseOrigin = allowedOrigins.indexOf(requestedOrigin) >= 0 ? requestedOrigin : (allowedOrigins[0] || "*");
@@ -166,6 +204,11 @@ resource "aws_cloudfront_distribution" "frontend" {
         forward = "none"
       }
     }
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.api_maintenance.arn
+    }
   }
 
   ordered_cache_behavior {
@@ -178,13 +221,9 @@ resource "aws_cloudfront_distribution" "frontend" {
     cache_policy_id          = local.api_cache_policy_id
     origin_request_policy_id = local.api_origin_request_policy_id
 
-    dynamic "function_association" {
-      for_each = var.api_mode == "maintenance" ? [1] : []
-
-      content {
-        event_type   = "viewer-request"
-        function_arn = aws_cloudfront_function.api_maintenance.arn
-      }
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.api_maintenance.arn
     }
   }
 
@@ -198,13 +237,9 @@ resource "aws_cloudfront_distribution" "frontend" {
     cache_policy_id          = local.api_cache_policy_id
     origin_request_policy_id = local.api_origin_request_policy_id
 
-    dynamic "function_association" {
-      for_each = var.api_mode == "maintenance" ? [1] : []
-
-      content {
-        event_type   = "viewer-request"
-        function_arn = aws_cloudfront_function.api_maintenance.arn
-      }
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.api_maintenance.arn
     }
   }
 
