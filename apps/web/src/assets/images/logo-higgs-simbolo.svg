@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113 137" role="img" aria-labelledby="title">
+  <title id="title">Símbolo da Higgs Energia</title>
+  <path fill="#107838" d="M58 0 41 77 56 78 44 108 0 129 21 17Z"/>
+  <path fill="#085329" d="M113 1 92 114 55 136 90 59 69 59 76 17Z"/>
+  <path
+    fill="#fac91a"
+    stroke="#f3f0e7"
+    stroke-linejoin="miter"
+    stroke-width="5"
+    d="M47 59 90 59 48 136 59 78 43 78Z"
+  />
+</svg>
