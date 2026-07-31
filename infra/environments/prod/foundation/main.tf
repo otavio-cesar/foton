@@ -65,3 +65,11 @@ resource "aws_s3_bucket_policy" "frontend" {
 
   depends_on = [module.static_site]
 }
+
+resource "aws_route53_record" "google_site_verification" {
+  zone_id = module.edge.route53_zone_id
+  name    = var.custom_domain_names[0]
+  type    = "TXT"
+  ttl     = 300
+  records = ["google-site-verification=Y3zDQm_LhdAqWRVm1VdQav0ngZNlLAkopYliZ2SXGW8"]
+}
