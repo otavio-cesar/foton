@@ -16,7 +16,7 @@ export class AppComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly quoteService = inject(QuoteService);
 
-  readonly brands = [...catalog.brands].sort((a, b) => Math.max(...b.models.map(m => m.popularity)) - Math.max(...a.models.map(m => m.popularity)));
+  readonly brands = [...catalog.brands].sort((a, b) => Math.max(...b.models.map(m => m.popularity ?? -1)) - Math.max(...a.models.map(m => m.popularity ?? -1)) || a.name.localeCompare(b.name, 'pt-BR'));
   readonly sending = signal(false);
   readonly submitted = signal(false);
   readonly error = signal('');
@@ -38,7 +38,7 @@ export class AppComponent {
 
   get models() {
     return [...(this.brands.find(brand => brand.name === this.quoteForm.controls.vehicleMake.value)?.models ?? [])]
-      .sort((a, b) => b.popularity - a.popularity);
+      .sort((a, b) => (b.popularity ?? -1) - (a.popularity ?? -1) || a.name.localeCompare(b.name, 'pt-BR'));
   }
 
   onMakeChange(): void {

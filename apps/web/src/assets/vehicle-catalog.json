@@ -2,9 +2,10 @@
   "metadata": {
     "market": "Brasil",
     "period": "novembro de 2026",
-    "popularityMethod": "Emplacamentos de carros 100% elétricos em novembro de 2026 divididos por 7963, o total do líder; não representa participação de mercado.",
+    "popularityMethod": "Emplacamentos de carros 100% elétricos em novembro de 2026 divididos por 7963, o total do líder; não representa participação de mercado. Modelos sem dados comparáveis no ranking usam null, não zero.",
     "source": "https://www.webmotors.com.br/wm1/mercado-automotivo/30-carros-eletricos-mais-vendidos-novembro-2026",
-    "note": "Catálogo inicial parcial. Conectores não confirmados são nulos; conferir ano e versão."
+    "note": "Amostra parcial; conectores e vendas podem variar por ano, versão e mercado. null significa não confirmado; sem_recarga_dc ou sem_conector_externo indica ausência confirmada. Confirme o veículo antes de recomendar equipamentos.",
+    "updatedAt": "2026-12-24"
   },
   "brands": [
     {
@@ -17,15 +18,53 @@
             "ac": "tipo2",
             "dc": "ccs2"
           },
-          "connectorSource": "https://www.byd.com/material/byd-site/br/fichas-tecnicas-2026/356.1575.7802.4%20-%20FICHA%20TECNICA%20DOLPHIN%20MINI_v4.pdf"
+          "connectorSource": "https://www.byd.com/material/byd-site/br/fichas-tecnicas-2026/356.1575.7802.4%20-%20FICHA%20TECNICA%20DOLPHIN%20MINI_v4.pdf",
+          "powertrain": "eletrico",
+          "connectorScope": "Ficha BYD brasileira 2026; confirmar versão."
         },
         {
           "name": "Dolphin",
           "popularity": 0.551,
           "connectors": {
-            "ac": null,
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "powertrain": "eletrico",
+          "connectorSource": "https://www.byd.com/content/dam/byd-site/br/fichas-tecnicas-2026/356.1575.7802.5%20-%20Ficha%20T%C3%A9cnica%20-%20Dolphin%20-%20V2.pdf",
+          "connectorScope": "Ficha BYD brasileira 2026; confirmar versão."
+        },
+        {
+          "name": "Dolphin Plus",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.byd.com/content/dam/byd-site/br/fichas-tecnicas-2026/356.1575.7802.7%20-%20FICHA%20TECNICA%20-%20DOLPHIN%20PLUS.pdf",
+          "connectorScope": "Ficha BYD brasileira 2026."
+        },
+        {
+          "name": "Song Pro (plug-in)",
+          "popularity": null,
+          "powertrain": "hibrido_plugin",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "sem_recarga_dc"
+          },
+          "connectorSource": "https://eletrificado.com/conectores-carro-eletrico-brasil/",
+          "connectorScope": "Ficha e manual brasileiros citados pela fonte; confirmar versão."
+        },
+        {
+          "name": "Song Plus (plug-in)",
+          "popularity": null,
+          "powertrain": "hibrido_plugin",
+          "connectors": {
+            "ac": "tipo2",
             "dc": null
-          }
+          },
+          "connectorSource": "https://www.ondecarregar.com.br/carro-compativel",
+          "connectorScope": "Referência indica Tipo 2 para Song Plus DM-i; recarga CC depende da versão e permanece não confirmada."
         }
       ]
     },
@@ -38,7 +77,10 @@
           "connectors": {
             "ac": null,
             "dc": null
-          }
+          },
+          "powertrain": "eletrico",
+          "connectorSource": "https://eletrificado.com/conectores-carro-eletrico-brasil/",
+          "connectorScope": "Ficha brasileira consultada não confirma o tipo; conferir no veículo."
         }
       ]
     },
@@ -51,7 +93,32 @@
           "connectors": {
             "ac": null,
             "dc": null
-          }
+          },
+          "powertrain": "eletrico",
+          "connectorSource": "https://www.gwmmotors.com.br/pt/servicos/manuais",
+          "connectorScope": "Tipo de conector não confirmado; conferir manual da versão."
+        },
+        {
+          "name": "Ora 03 Skin",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.gwmmotors.com.br/content/dam/gwm/pages/br/pt/media-center/modelos/ora-03-skin-bev48/ficha-tecnica-ora-o3-bev48-25-26.pdf",
+          "connectorScope": "Ficha Skin BEV48 2025/2026."
+        },
+        {
+          "name": "Haval H6 GT PHEV AWD 2024",
+          "popularity": null,
+          "powertrain": "hibrido_plugin",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Versão GT PHEV AWD 2024; outras versões podem diferir."
         }
       ]
     },
@@ -62,9 +129,194 @@
           "name": "Spark",
           "popularity": 0.135,
           "connectors": {
-            "ac": null,
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "powertrain": "eletrico",
+          "connectorSource": "https://motor1.uol.com.br/reviews/785624/teste-chevrolet-spark-euv-2026/",
+          "connectorScope": "Spark EUV 2026; confirmar versão."
+        },
+        {
+          "name": "Bolt EUV",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Modelo citado em 2024; confirmar ano e origem do veículo."
+        }
+      ]
+    },
+    {
+      "name": "Audi",
+      "models": [
+        {
+          "name": "Q8 e-tron",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Amostra brasileira do Inmetro de 2024; confirmar versão."
+        }
+      ]
+    },
+    {
+      "name": "Caoa Chery",
+      "models": [
+        {
+          "name": "Tiggo 8 Pro Plug-in Hybrid",
+          "popularity": null,
+          "powertrain": "hibrido_plugin",
+          "connectors": {
+            "ac": "tipo2",
             "dc": null
-          }
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Amostra brasileira do Inmetro de 2024; recarga CC não especificada."
+        }
+      ]
+    },
+    {
+      "name": "Fiat",
+      "models": [
+        {
+          "name": "500e",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Amostra brasileira do Inmetro de 2024; confirmar versão."
+        }
+      ]
+    },
+    {
+      "name": "Ford",
+      "models": [
+        {
+          "name": "Mustang Mach-E",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Amostra brasileira do Inmetro de 2024; confirmar versão."
+        }
+      ]
+    },
+    {
+      "name": "Honda",
+      "models": [
+        {
+          "name": "CR-V Advanced Hybrid",
+          "popularity": null,
+          "powertrain": "hibrido",
+          "connectors": {
+            "ac": "sem_conector_externo",
+            "dc": "sem_conector_externo"
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Híbrido convencional sem conector externo, conforme amostra de 2024."
+        }
+      ]
+    },
+    {
+      "name": "Jeep",
+      "models": [
+        {
+          "name": "Compass 4xe",
+          "popularity": null,
+          "powertrain": "hibrido_plugin",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": null
+          },
+          "connectorSource": "https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/analise-de-impacto-regulatorio/realizadas/2024/conectores-para-carregamento-de-veiculos-eletricos-plug-in/relatorio/@@download/file",
+          "connectorScope": "Amostra brasileira do Inmetro de 2024; recarga CC não especificada."
+        }
+      ]
+    },
+    {
+      "name": "Nissan",
+      "models": [
+        {
+          "name": "Leaf (2023)",
+          "popularity": null,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "chademo"
+          },
+          "connectorSource": "https://eletrificado.com/conectores-carro-eletrico-brasil/",
+          "connectorScope": "Linha brasileira 2023; anos e importações podem variar."
+        }
+      ]
+    },
+    {
+      "name": "Volvo",
+      "models": [
+        {
+          "name": "EX30",
+          "popularity": 0.011,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.volvocars.com/br/support/car/ex30/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-5c34e51e554e050ec0a8b09759a1bda7-8664b2fa77a7e089c0a8296870d1a409/ca1e9a24d3421219c0a8cc37269316b0-10380ca79f5ecabbc0a8b0c1144d887b-8664b2fa77a7e089c0a8296870d1a409/",
+          "connectorScope": "Manual Volvo; confirmar versão."
+        },
+        {
+          "name": "XC60 Plug-in Hybrid 2027",
+          "popularity": null,
+          "powertrain": "hibrido_plugin",
+          "connectors": {
+            "ac": null,
+            "dc": "sem_recarga_dc"
+          },
+          "connectorSource": "https://www.volvocars.com/br/support/car/xc60-plug-in-hybrid/26w46/article/a5ec9d18d3b36221c0a8cc375c197d5e-ec8b59f1d33539aec0a8cc374c819eab-8664b2fa77a7e089c0a8296870d1a409/",
+          "connectorScope": "Volvo informa ausência de recarga CC; conector CA não confirmado nesta fonte."
+        }
+      ]
+    },
+    {
+      "name": "GAC",
+      "models": [
+        {
+          "name": "Aion UT",
+          "popularity": 0.046,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://eletrificado.com/conectores-carro-eletrico-brasil/",
+          "connectorScope": "Versões Premium e Elite citadas pela fonte."
+        }
+      ]
+    },
+    {
+      "name": "Leapmotor",
+      "models": [
+        {
+          "name": "B10 elétrico",
+          "popularity": 0.054,
+          "powertrain": "eletrico",
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.media.stellantis.com/br-pt/download-model-document/520",
+          "connectorScope": "Ficha brasileira B10 elétrico."
         }
       ]
     }
