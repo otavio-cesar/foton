@@ -22,7 +22,7 @@ public sealed class CreateQuoteUseCase
             request.City,
             ParseElectricalSupplyType(request.ElectricalSupplyType),
             ParsePropertyType(request.PropertyType),
-            request.Message);
+            request.Message, request.PostalCode, request.VehicleMake, request.VehicleModel);
 
         await repository.AddAsync(quote, cancellationToken);
         await repository.SaveChangesAsync(cancellationToken);

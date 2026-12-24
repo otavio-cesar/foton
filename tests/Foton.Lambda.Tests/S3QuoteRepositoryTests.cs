@@ -59,6 +59,9 @@ public sealed class S3QuoteRepositoryTests
         Assert.Equal(context.IdempotencyKeyHash, root.GetProperty("idempotencyKeyHash").GetString());
         Assert.Equal(context.RequestHash, root.GetProperty("requestHash").GetString());
         Assert.Equal("Ada", root.GetProperty("request").GetProperty("name").GetString());
+        Assert.Equal("01001000", root.GetProperty("request").GetProperty("postalCode").GetString());
+        Assert.Equal("BYD", root.GetProperty("request").GetProperty("vehicleMake").GetString());
+        Assert.Equal("Dolphin Mini", root.GetProperty("request").GetProperty("vehicleModel").GetString());
     }
 
     [Fact]
@@ -186,7 +189,7 @@ public sealed class S3QuoteRepositoryTests
             "São Paulo",
             "biphasic-220",
             "residence",
-            "Instalação residencial");
+            "Instalação residencial", "01001000", "BYD", "Dolphin Mini");
     }
 
     private sealed class CountingNotifier : IVirtualAssistantNotifier

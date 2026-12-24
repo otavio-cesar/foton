@@ -7,4 +7,7 @@ public sealed record CreateQuoteRequest(
     string City,
     string ElectricalSupplyType,
     string PropertyType,
-    string? Message);
+    string? Message,
+    string? PostalCode = null,
+    string? VehicleMake = null,
+    string? VehicleModel = null);

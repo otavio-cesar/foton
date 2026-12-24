@@ -384,6 +384,12 @@ public sealed class Function
             throw new ArgumentException("city is required.", "city");
         }
 
+        if ((request.PostalCode is not null || request.VehicleMake is not null || request.VehicleModel is not null) &&
+            (string.IsNullOrWhiteSpace(request.PostalCode) || string.IsNullOrWhiteSpace(request.VehicleMake) || string.IsNullOrWhiteSpace(request.VehicleModel)))
+        {
+            throw new ArgumentException("postalCode, vehicleMake and vehicleModel are required.");
+        }
+
         if (request.ElectricalSupplyType is null)
         {
             throw new ArgumentException("Invalid electrical supply type.", "value");
@@ -397,6 +403,16 @@ public sealed class Function
 
     private static string Canonicalize(CreateQuoteRequest request)
     {
+        if (request.PostalCode is null && request.VehicleMake is null && request.VehicleModel is null)
+        {
+            // Preserve the original hash for retries from already-open older forms.
+            return JsonSerializer.Serialize(new {
+                name = request.Name.Trim(), phone = request.Phone.Trim(), email = request.Email.Trim(),
+                city = request.City.Trim(), electricalSupplyType = request.ElectricalSupplyType.Trim().ToLowerInvariant(),
+                propertyType = request.PropertyType.Trim().ToLowerInvariant(), message = request.Message?.Trim() ?? string.Empty
+            }, HttpJsonOptions);
+        }
+
         var canonical = new CanonicalQuoteRequest(
             request.Name.Trim(),
             request.Phone.Trim(),
@@ -404,7 +420,10 @@ public sealed class Function
             request.City.Trim(),
             request.ElectricalSupplyType.Trim().ToLowerInvariant(),
             request.PropertyType.Trim().ToLowerInvariant(),
-            request.Message?.Trim() ?? string.Empty);
+            request.Message?.Trim() ?? string.Empty,
+            request.PostalCode!.Trim().Replace("-", string.Empty),
+            request.VehicleMake!.Trim(),
+            request.VehicleModel!.Trim());
 
         return JsonSerializer.Serialize(canonical, HttpJsonOptions);
     }
@@ -478,6 +497,9 @@ public sealed class Function
         string City,
         string ElectricalSupplyType,
         string PropertyType,
-        string Message);
+        string Message,
+        string PostalCode,
+        string VehicleMake,
+        string VehicleModel);
 
 }

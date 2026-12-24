@@ -27,7 +27,8 @@ internal sealed record S3QuoteDocument(
                 quote.City,
                 ToContractValue(quote.ElectricalSupplyType),
                 ToContractValue(quote.PropertyType),
-                quote.Message),
+                quote.Message,
+                quote.PostalCode, quote.VehicleMake, quote.VehicleModel),
             quote.Status.ToString(),
             quote.AssistantNotifiedAtUtc,
             context.IdempotencyKeyHash,
@@ -65,4 +66,7 @@ internal sealed record S3QuoteRequestData(
     string City,
     string ElectricalSupplyType,
     string PropertyType,
-    string Message);
+    string Message,
+    string? PostalCode,
+    string? VehicleMake,
+    string? VehicleModel);

@@ -22,6 +22,9 @@ public sealed class FotonDbContext : DbContext
             entity.Property(quote => quote.Phone).HasMaxLength(40).IsRequired();
             entity.Property(quote => quote.Email).HasMaxLength(180).IsRequired();
             entity.Property(quote => quote.City).HasMaxLength(120).IsRequired();
+            entity.Property(quote => quote.PostalCode).HasMaxLength(8).IsRequired();
+            entity.Property(quote => quote.VehicleMake).HasMaxLength(120).IsRequired();
+            entity.Property(quote => quote.VehicleModel).HasMaxLength(120).IsRequired();
             entity.Property(quote => quote.ElectricalSupplyType).HasConversion<string>().HasMaxLength(40);
             entity.Property(quote => quote.PropertyType).HasConversion<string>().HasMaxLength(32);
             entity.Property(quote => quote.Status).HasConversion<string>().HasMaxLength(32);

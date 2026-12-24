@@ -100,6 +100,42 @@
         <input type="text" formControlName="city" autocomplete="address-level2">
       </label>
       <label>
+        CEP *
+        <input type="text" formControlName="postalCode" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
+      </label>
+      <label>
+        Marca do veículo *
+        <select formControlName="vehicleMake" (change)="onMakeChange()" required>
+          <option value="">Selecione a marca</option>
+          <option *ngFor="let brand of brands" [value]="brand.name">{{ brand.name }}</option>
+          <option value="other">Outra marca</option>
+        </select>
+        <small class="field-error" *ngIf="quoteForm.controls.vehicleMake.invalid && quoteForm.controls.vehicleMake.touched">Selecione a marca.</small>
+        <small class="field-error" *ngIf="quoteForm.controls.postalCode.invalid && quoteForm.controls.postalCode.touched">Informe um CEP com 8 dígitos, com ou sem hífen.</small>
+        <small class="field-error" *ngIf="quoteForm.controls.city.invalid && quoteForm.controls.city.touched">Informe a cidade com pelo menos 2 caracteres.</small>
+        <small class="field-error" *ngIf="quoteForm.controls.email.invalid && quoteForm.controls.email.touched">Informe um e-mail válido.</small>
+        <small class="field-error" *ngIf="quoteForm.controls.phone.invalid && quoteForm.controls.phone.touched">Informe um telefone com pelo menos 10 caracteres, incluindo o DDD.</small>
+        <small class="field-error" *ngIf="quoteForm.controls.name.invalid && quoteForm.controls.name.touched">Informe seu nome com pelo menos 3 caracteres.</small>
+      </label>
+      <label *ngIf="quoteForm.controls.vehicleMake.value === 'other'">
+        Informe a marca *
+        <input type="text" formControlName="otherMake" maxlength="120" required>
+      </label>
+      <label>
+        Modelo do veículo *
+        <select formControlName="vehicleModel" required>
+          <option value="">Selecione o modelo</option>
+          <option *ngFor="let model of models" [value]="model.name">{{ model.name }}</option>
+          <option value="other">Outro modelo</option>
+        </select>
+        <small class="field-error" *ngIf="quoteForm.controls.otherMake.invalid && quoteForm.controls.otherMake.touched">Informe a marca do veículo.</small>
+        <small class="field-error" *ngIf="quoteForm.controls.vehicleModel.invalid && quoteForm.controls.vehicleModel.touched">Selecione o modelo.</small>
+      </label>
+      <label *ngIf="quoteForm.controls.vehicleModel.value === 'other'">
+        Informe o modelo *
+        <input type="text" formControlName="otherModel" maxlength="120" required>
+      </label>
+      <label>
         Padrão elétrico atual
         <select formControlName="electricalSupplyType">
           <option value="monophasic-110">Monofásico 110 V</option>
@@ -107,6 +143,7 @@
           <option value="triphasic">Trifásico</option>
           <option value="single-phase-380">Uma fase 380 V (220 V)</option>
         </select>
+        <small class="field-error" *ngIf="quoteForm.controls.otherModel.invalid && quoteForm.controls.otherModel.touched">Informe o modelo do veículo.</small>
       </label>
       <label>
         Tipo de habitação

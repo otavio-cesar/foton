@@ -13,13 +13,22 @@ public sealed class Quote
         string city,
         ElectricalSupplyType electricalSupplyType,
         PropertyType propertyType,
-        string? message)
+        string? message,
+        string? postalCode,
+        string? vehicleMake,
+        string? vehicleModel)
     {
         Id = Guid.NewGuid();
         Name = Required(name, nameof(name));
         Phone = Required(phone, nameof(phone));
         Email = Required(email, nameof(email));
         City = Required(city, nameof(city));
+        var legacyRequest = postalCode is null && vehicleMake is null && vehicleModel is null;
+        PostalCode = legacyRequest ? string.Empty : NormalizePostalCode(postalCode!);
+        VehicleMake = legacyRequest ? string.Empty : Required(vehicleMake!, nameof(vehicleMake));
+        VehicleModel = legacyRequest ? string.Empty : Required(vehicleModel!, nameof(vehicleModel));
+        if (VehicleMake.Length > 120 || VehicleModel.Length > 120)
+            throw new ArgumentException("Vehicle make and model must be at most 120 characters.");
         ElectricalSupplyType = electricalSupplyType;
         PropertyType = propertyType;
         Message = message?.Trim() ?? string.Empty;
@@ -32,6 +41,9 @@ public sealed class Quote
     public string Phone { get; private set; } = string.Empty;
     public string Email { get; private set; } = string.Empty;
     public string City { get; private set; } = string.Empty;
+    public string PostalCode { get; private set; } = string.Empty;
+    public string VehicleMake { get; private set; } = string.Empty;
+    public string VehicleModel { get; private set; } = string.Empty;
     public ElectricalSupplyType ElectricalSupplyType { get; private set; }
     public PropertyType PropertyType { get; private set; }
     public string Message { get; private set; } = string.Empty;
@@ -48,6 +60,14 @@ public sealed class Quote
     public void MarkAssistantFailed()
     {
         Status = QuoteStatus.AssistantFailed;
+    }
+
+    private static string NormalizePostalCode(string value)
+    {
+        var input = Required(value, nameof(PostalCode));
+        if (!System.Text.RegularExpressions.Regex.IsMatch(input, @"^[0-9]{5}-?[0-9]{3}$"))
+            throw new ArgumentException("CEP must contain eight digits.", nameof(PostalCode));
+        return input.Replace("-", string.Empty);
     }
 
     private static string Required(string value, string fieldName)

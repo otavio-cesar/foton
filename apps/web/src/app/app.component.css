@@ -393,3 +393,13 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+.field-error {
+  color: #a53220;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.quote-form .ng-invalid.ng-touched {
+  border-color: #a53220;
+}

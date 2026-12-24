@@ -42,6 +42,25 @@ if (app.Configuration.GetValue("Database:EnsureCreatedOnStartup", false))
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<FotonDbContext>();
     await dbContext.Database.EnsureCreatedAsync();
+    // EnsureCreated does not upgrade existing SQLite databases.
+    var connection = dbContext.Database.GetDbConnection();
+    await connection.OpenAsync();
+    try
+    {
+        using var check = connection.CreateCommand();
+        check.CommandText = "PRAGMA table_info(quotes)";
+        var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using (var reader = await check.ExecuteReaderAsync())
+            while (await reader.ReadAsync()) columns.Add(reader.GetString(1));
+        foreach (var column in new[] { "PostalCode", "VehicleMake", "VehicleModel" })
+        {
+            if (columns.Contains(column)) continue;
+            using var alter = connection.CreateCommand();
+            alter.CommandText = $"ALTER TABLE quotes ADD COLUMN {column} TEXT NOT NULL DEFAULT ''";
+            await alter.ExecuteNonQueryAsync();
+        }
+    }
+    finally { await connection.CloseAsync(); }
 
     await snapshotStore.UploadAsync(CancellationToken.None);
 }

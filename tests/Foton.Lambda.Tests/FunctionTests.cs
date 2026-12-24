@@ -140,6 +140,61 @@ public sealed class FunctionTests
         Assert.Empty(storage.Objects);
     }
 
+    [Theory]
+    [InlineData("postalCode", "123")]
+    [InlineData("postalCode", "")]
+    [InlineData("vehicleMake", " ")]
+    [InlineData("vehicleModel", " ")]
+    public async Task PostQuote_InvalidNewFieldsAreRejected(string field, string value)
+    {
+        var storage = new InMemoryS3();
+        var data = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(ValidBody("Ada"))!;
+        data[field] = JsonSerializer.SerializeToElement(value);
+        var response = await CreateFunction(storage).FunctionHandler(
+            Request("POST", "/api/quotes", JsonSerializer.Serialize(data), "logical-attempt-123"), Context());
+        Assert.Equal(400, response.StatusCode);
+        Assert.Empty(storage.Objects);
+    }
+
+    [Fact]
+    public async Task PostQuote_ChangedVehicleWithSameKeyReturnsConflict()
+    {
+        var storage = new InMemoryS3();
+        var function = CreateFunction(storage);
+        var body = ValidBody("Ada");
+        await function.FunctionHandler(Request("POST", "/api/quotes", body, "logical-attempt-123"), Context());
+        var changed = body.Replace("Dolphin Mini", "Dolphin");
+        var response = await function.FunctionHandler(Request("POST", "/api/quotes", changed, "logical-attempt-123"), Context());
+        Assert.Equal(409, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task PostQuote_LegacyFormRemainsAcceptedAndIdempotent()
+    {
+        var storage = new InMemoryS3();
+        var function = CreateFunction(storage);
+        var data = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(ValidBody("Ada"))!;
+        data.Remove("postalCode"); data.Remove("vehicleMake"); data.Remove("vehicleModel");
+        var request = Request("POST", "/api/quotes", JsonSerializer.Serialize(data), "legacy-attempt-123");
+        var first = await function.FunctionHandler(request, Context());
+        var retry = await function.FunctionHandler(request, Context());
+        Assert.Equal(201, first.StatusCode);
+        Assert.Equal(first.Body, retry.Body);
+        Assert.Equal(2, storage.PutCount);
+    }
+
+    [Fact]
+    public async Task PostQuote_PartialNewFieldsAreRejected()
+    {
+        var storage = new InMemoryS3();
+        var data = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(ValidBody("Ada"))!;
+        data.Remove("vehicleModel");
+        var response = await CreateFunction(storage).FunctionHandler(
+            Request("POST", "/api/quotes", JsonSerializer.Serialize(data), "partial-attempt-123"), Context());
+        Assert.Equal(400, response.StatusCode);
+        Assert.Empty(storage.Objects);
+    }
+
     [Fact]
     public async Task GetHealth_ReturnsHealthy()
     {
@@ -228,6 +283,9 @@ public sealed class FunctionTests
             phone = "+55 11 99999-9999",
             email = $"{name.ToLowerInvariant()}@example.com",
             city = "São Paulo",
+            postalCode = "01001000",
+            vehicleMake = "BYD",
+            vehicleModel = "Dolphin Mini",
             electricalSupplyType = "biphasic-220",
             propertyType = "residence",
             message = "Instalação residencial"

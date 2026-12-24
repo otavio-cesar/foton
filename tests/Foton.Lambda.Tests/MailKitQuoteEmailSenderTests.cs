@@ -22,7 +22,7 @@ public sealed class MailKitQuoteEmailSenderTests
             "São Paulo",
             ElectricalSupplyType.Biphasic220,
             PropertyType.Residence,
-            "Instalação residencial");
+            "Instalação residencial", "01001000", "BYD", "Dolphin Mini");
 
         var message = MailKitQuoteEmailSender.BuildMessage(settings, quote);
 
@@ -34,6 +34,9 @@ public sealed class MailKitQuoteEmailSenderTests
             HtmlEncoder.Default.Encode("São Paulo"),
             message.HtmlBody,
             StringComparison.Ordinal);
+        Assert.Contains("01001000", message.TextBody, StringComparison.Ordinal);
+        Assert.Contains("Dolphin Mini", message.TextBody, StringComparison.Ordinal);
+        Assert.Contains("BYD", message.HtmlBody, StringComparison.Ordinal);
         Assert.Contains("Bifásico 220 V", message.TextBody, StringComparison.Ordinal);
         Assert.Contains("Instalação residencial", message.TextBody, StringComparison.Ordinal);
     }
@@ -53,7 +56,7 @@ public sealed class MailKitQuoteEmailSenderTests
             "São Paulo",
             ElectricalSupplyType.Biphasic220,
             PropertyType.Residence,
-            "<strong>mensagem</strong>");
+            "<strong>mensagem</strong>", "01001000", "BYD", "Dolphin Mini");
 
         var message = MailKitQuoteEmailSender.BuildMessage(settings, quote);
 

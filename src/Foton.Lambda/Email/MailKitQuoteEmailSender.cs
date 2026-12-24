@@ -68,6 +68,9 @@ internal sealed class MailKitQuoteEmailSender : IQuoteEmailSender
             Telefone: {quote.Phone}
             E-mail: {quote.Email}
             Cidade: {quote.City}
+            CEP: {MessageOrDefault(quote.PostalCode)}
+            Marca: {MessageOrDefault(quote.VehicleMake)}
+            Modelo: {MessageOrDefault(quote.VehicleModel)}
             Tipo de imóvel: {PropertyTypeLabel(quote.PropertyType)}
             Fornecimento elétrico: {ElectricalSupplyTypeLabel(quote.ElectricalSupplyType)}
             Mensagem: {MessageOrDefault(quote.Message)}
@@ -91,6 +94,9 @@ internal sealed class MailKitQuoteEmailSender : IQuoteEmailSender
                   <tr><th style="text-align:left;padding:6px 16px 6px 0">Telefone</th><td>{encode(quote.Phone)}</td></tr>
                   <tr><th style="text-align:left;padding:6px 16px 6px 0">E-mail</th><td>{encode(quote.Email)}</td></tr>
                   <tr><th style="text-align:left;padding:6px 16px 6px 0">Cidade</th><td>{encode(quote.City)}</td></tr>
+                  <tr><th style="text-align:left;padding:6px 16px 6px 0">CEP</th><td>{encode(MessageOrDefault(quote.PostalCode))}</td></tr>
+                  <tr><th style="text-align:left;padding:6px 16px 6px 0">Marca</th><td>{encode(MessageOrDefault(quote.VehicleMake))}</td></tr>
+                  <tr><th style="text-align:left;padding:6px 16px 6px 0">Modelo</th><td>{encode(MessageOrDefault(quote.VehicleModel))}</td></tr>
                   <tr><th style="text-align:left;padding:6px 16px 6px 0">Tipo de imóvel</th><td>{encode(PropertyTypeLabel(quote.PropertyType))}</td></tr>
                   <tr><th style="text-align:left;padding:6px 16px 6px 0">Fornecimento elétrico</th><td>{encode(ElectricalSupplyTypeLabel(quote.ElectricalSupplyType))}</td></tr>
                   <tr><th style="text-align:left;padding:6px 16px 6px 0">Mensagem</th><td>{encode(MessageOrDefault(quote.Message))}</td></tr>

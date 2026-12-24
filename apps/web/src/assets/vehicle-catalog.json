@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "market": "Brasil",
+    "period": "novembro de 2026",
+    "popularityMethod": "Emplacamentos de carros 100% elétricos em novembro de 2026 divididos por 7963, o total do líder; não representa participação de mercado.",
+    "source": "https://www.webmotors.com.br/wm1/mercado-automotivo/30-carros-eletricos-mais-vendidos-novembro-2026",
+    "note": "Catálogo inicial parcial. Conectores não confirmados são nulos; conferir ano e versão."
+  },
+  "brands": [
+    {
+      "name": "BYD",
+      "models": [
+        {
+          "name": "Dolphin Mini",
+          "popularity": 1.0,
+          "connectors": {
+            "ac": "tipo2",
+            "dc": "ccs2"
+          },
+          "connectorSource": "https://www.byd.com/material/byd-site/br/fichas-tecnicas-2026/356.1575.7802.4%20-%20FICHA%20TECNICA%20DOLPHIN%20MINI_v4.pdf"
+        },
+        {
+          "name": "Dolphin",
+          "popularity": 0.551,
+          "connectors": {
+            "ac": null,
+            "dc": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "Geely",
+      "models": [
+        {
+          "name": "EX2",
+          "popularity": 0.325,
+          "connectors": {
+            "ac": null,
+            "dc": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "GWM",
+      "models": [
+        {
+          "name": "Ora 5",
+          "popularity": 0.261,
+          "connectors": {
+            "ac": null,
+            "dc": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chevrolet",
+      "models": [
+        {
+          "name": "Spark",
+          "popularity": 0.135,
+          "connectors": {
+            "ac": null,
+            "dc": null
+          }
+        }
+      ]
+    }
+  ]
+}
