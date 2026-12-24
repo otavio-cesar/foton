@@ -8,192 +8,222 @@
           alt="Higgs Energia"
           width="795"
           height="147"
-        >
-      </a>
-      <nav aria-label="Navegação principal">
-        <a href="#servicos">Serviços</a>
-        <a href="#tecnica">Técnica</a>
-        <a href="#orcamento">Orçamento</a>
-        <a href="#empresa">Empresa</a>
-      </nav>
-    </header>
+          >
+        </a>
+        <nav aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#tecnica">Técnica</a>
+          <a href="#orcamento">Orçamento</a>
+          <a href="#empresa">Empresa</a>
+        </nav>
+      </header>
 
-    <div class="hero-content">
-      <div class="hero-copy">
-        <p class="eyebrow">Timóteo, Coronel Fabriciano e Ipatinga</p>
-        <h1 id="hero-title">Instalação de carregadores para veículos elétricos no Vale do Aço.</h1>
-        <p class="hero-text">
-          Projeto, fornecimento de Wallbox e instalação profissional para residências, condomínios e comércios, com opção de adequação do padrão elétrico.
-        </p>
-        <div class="hero-actions">
-          <a class="primary-action" href="#orcamento">Fazer orçamento</a>
-          <a class="secondary-action" href="#servicos">Ver soluções</a>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Timóteo, Coronel Fabriciano e Ipatinga</p>
+          <h1 id="hero-title">Instalação de carregadores para veículos elétricos no Vale do Aço.</h1>
+          <p class="hero-text">
+            Projeto, fornecimento de Wallbox e instalação profissional para residências, condomínios e comércios, com opção de adequação do padrão elétrico.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#orcamento">Fazer orçamento</a>
+            <a class="secondary-action" href="#servicos">Ver soluções</a>
+          </div>
         </div>
+        <figure class="hero-image">
+          <img src="assets/images/hero-charger.svg" alt="Carregador de veículo elétrico instalado em garagem residencial com painéis solares">
+        </figure>
       </div>
-      <figure class="hero-image">
-        <img src="assets/images/hero-charger.svg" alt="Carregador de veículo elétrico instalado em garagem residencial com painéis solares">
-      </figure>
-    </div>
-  </section>
+    </section>
 
-  <section id="servicos" class="section">
-    <div class="section-heading">
-      <p class="eyebrow">Soluções</p>
-      <h2>Do ponto de energia ao carregador pronto para uso.</h2>
-    </div>
-    <div class="service-grid">
-      <article class="service-card">
-        <img src="assets/images/wallbox-options.svg" alt="Wallbox e carregador de veículo elétrico em área coberta">
-        <h3>Wallbox</h3>
-        <p>Indicação do equipamento ideal para garagem, condomínio, comércio ou pequeno estacionamento.</p>
-      </article>
-      <article class="service-card">
-        <img src="assets/images/electrical-standard.svg" alt="Instalação profissional de padrão elétrico bifásico">
-        <h3>Padrão elétrico</h3>
-        <p>Adequação da infraestrutura para rede bifásica, proteções, disjuntores, conduítes e aterramento.</p>
-      </article>
-      <article class="service-card muted">
-        <div class="metric">7 kW</div>
-        <h3>Carga até 7 kW</h3>
-        <p>Potência adequada para recarga diária em residências e operações leves, com orientação técnica antes da instalação.</p>
-      </article>
-    </div>
-  </section>
+    <section id="servicos" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Soluções</p>
+        <h2>Do ponto de energia ao carregador pronto para uso.</h2>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <img src="assets/images/wallbox-options.svg" alt="Wallbox e carregador de veículo elétrico em área coberta">
+          <h3>Wallbox</h3>
+          <p>Indicação do equipamento ideal para garagem, condomínio, comércio ou pequeno estacionamento.</p>
+        </article>
+        <article class="service-card">
+          <img src="assets/images/electrical-standard.svg" alt="Instalação profissional de padrão elétrico bifásico">
+          <h3>Padrão elétrico</h3>
+          <p>Adequação da infraestrutura para rede bifásica, proteções, disjuntores, conduítes e aterramento.</p>
+        </article>
+        <article class="service-card muted">
+          <div class="metric">7 kW</div>
+          <h3>Carga até 7 kW</h3>
+          <p>Potência adequada para recarga diária em residências e operações leves, com orientação técnica antes da instalação.</p>
+        </article>
+      </div>
+    </section>
 
-  <section id="tecnica" class="technical-band">
-    <div>
-      <p class="eyebrow">Base técnica</p>
-      <h2>Instalação planejada para segurança, desempenho e expansão.</h2>
-    </div>
-    <ul>
-      <li>Rede bifásica dimensionada para o carregador.</li>
-      <li>Proteção elétrica dedicada e circuito identificado.</li>
-      <li>Infraestrutura preparada para Wallbox.</li>
-      <li>Registro do orçamento para atendimento por assistente virtual.</li>
-    </ul>
-  </section>
-
-  <section id="orcamento" class="quote-section" aria-labelledby="quote-title">
-    <div class="quote-copy">
-      <p class="eyebrow">Faça seu orçamento</p>
-      <h2 id="quote-title">Conte o que você tem hoje e entraremos em contato.</h2>
-      <p>
-        Envie suas informações para receber uma avaliação inicial da Higgs Energia.
-      </p>
-    </div>
-
-    <form [formGroup]="quoteForm" (ngSubmit)="submitQuote()" class="quote-form">
-      <label>
-        Nome
-        <input type="text" formControlName="name" autocomplete="name">
-      </label>
-      <label>
-        Telefone/WhatsApp
-        <input type="tel" formControlName="phone" autocomplete="tel">
-      </label>
-      <label>
-        E-mail
-        <input type="email" formControlName="email" autocomplete="email">
-      </label>
-      <label>
-        Cidade/UF
-        <input type="text" formControlName="city" autocomplete="address-level2">
-      </label>
-      <label>
-        CEP *
-        <input type="text" formControlName="postalCode" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
-      </label>
-      <label>
-        Marca do veículo *
-        <select formControlName="vehicleMake" (change)="onMakeChange()" required>
-          <option value="">Selecione a marca</option>
-          <option *ngFor="let brand of brands" [value]="brand.name">{{ brand.name }}</option>
-          <option value="other">Outra marca</option>
-        </select>
-        <small class="field-error" *ngIf="quoteForm.controls.vehicleMake.invalid && quoteForm.controls.vehicleMake.touched">Selecione a marca.</small>
-        <small class="field-error" *ngIf="quoteForm.controls.postalCode.invalid && quoteForm.controls.postalCode.touched">Informe um CEP com 8 dígitos, com ou sem hífen.</small>
-        <small class="field-error" *ngIf="quoteForm.controls.city.invalid && quoteForm.controls.city.touched">Informe a cidade com pelo menos 2 caracteres.</small>
-        <small class="field-error" *ngIf="quoteForm.controls.email.invalid && quoteForm.controls.email.touched">Informe um e-mail válido.</small>
-        <small class="field-error" *ngIf="quoteForm.controls.phone.invalid && quoteForm.controls.phone.touched">Informe um telefone com pelo menos 10 caracteres, incluindo o DDD.</small>
-        <small class="field-error" *ngIf="quoteForm.controls.name.invalid && quoteForm.controls.name.touched">Informe seu nome com pelo menos 3 caracteres.</small>
-      </label>
-      <label *ngIf="quoteForm.controls.vehicleMake.value === 'other'">
-        Informe a marca *
-        <input type="text" formControlName="otherMake" maxlength="120" required>
-      </label>
-      <label>
-        Modelo do veículo *
-        <select formControlName="vehicleModel" required>
-          <option value="">Selecione o modelo</option>
-          <option *ngFor="let model of models" [value]="model.name">{{ model.name }}</option>
-          <option value="other">Outro modelo</option>
-        </select>
-        <small class="field-error" *ngIf="quoteForm.controls.otherMake.invalid && quoteForm.controls.otherMake.touched">Informe a marca do veículo.</small>
-        <small class="field-error" *ngIf="quoteForm.controls.vehicleModel.invalid && quoteForm.controls.vehicleModel.touched">Selecione o modelo.</small>
-      </label>
-      <label *ngIf="quoteForm.controls.vehicleModel.value === 'other'">
-        Informe o modelo *
-        <input type="text" formControlName="otherModel" maxlength="120" required>
-      </label>
-      <label>
-        Padrão elétrico atual
-        <select formControlName="electricalSupplyType">
-          <option value="monophasic-110">Monofásico 110 V</option>
-          <option value="biphasic-220">Bifásico 220 V</option>
-          <option value="triphasic">Trifásico</option>
-          <option value="single-phase-380">Uma fase 380 V (220 V)</option>
-        </select>
-        <small class="field-error" *ngIf="quoteForm.controls.otherModel.invalid && quoteForm.controls.otherModel.touched">Informe o modelo do veículo.</small>
-      </label>
-      <label>
-        Tipo de habitação
-        <select formControlName="propertyType">
-          <option value="residence">Residência</option>
-          <option value="condominium">Condomínio</option>
-          <option value="commercial">Comercial</option>
-        </select>
-      </label>
-      <label class="full">
-        Mensagem
-        <textarea formControlName="message" rows="4" placeholder="Conte onde será a instalação e qual veículo será carregado."></textarea>
-      </label>
-
-      <p class="form-error" *ngIf="error()">{{ error() }}</p>
-      <p class="form-success" *ngIf="submitted()">Orçamento recebido. Em breve entraremos em contato.</p>
-      <button type="submit" [disabled]="sending()">{{ sending() ? 'Enviando...' : 'Enviar para orçamento' }}</button>
-    </form>
-  </section>
-
-  <section id="empresa" class="company-section" aria-labelledby="company-title">
-    <div>
-      <p class="eyebrow">Empresa</p>
-      <h2 id="company-title">Higgs Energia - Soluções em Engenharia Elétrica.</h2>
-    </div>
-    <dl class="company-details">
+    <section id="tecnica" class="technical-band">
       <div>
-        <dt>CNPJ</dt>
-        <dd>41.607.271/0001-97</dd>
+        <p class="eyebrow">Base técnica</p>
+        <h2>Instalação planejada para segurança, desempenho e expansão.</h2>
       </div>
+      <ul>
+        <li>Rede bifásica dimensionada para o carregador.</li>
+        <li>Proteção elétrica dedicada e circuito identificado.</li>
+        <li>Infraestrutura preparada para Wallbox.</li>
+        <li>Registro do orçamento para atendimento por assistente virtual.</li>
+      </ul>
+    </section>
+
+    <section id="orcamento" class="quote-section" aria-labelledby="quote-title">
+      <div class="quote-copy">
+        <p class="eyebrow">Faça seu orçamento</p>
+        <h2 id="quote-title">Conte o que você tem hoje e entraremos em contato.</h2>
+        <p>
+          Envie suas informações para receber uma avaliação inicial da Higgs Energia.
+        </p>
+      </div>
+
+      <form [formGroup]="quoteForm" (ngSubmit)="submitQuote()" class="quote-form">
+        <label>
+          Nome
+          <input type="text" formControlName="name" autocomplete="name">
+        </label>
+        <label>
+          Telefone/WhatsApp
+          <input type="tel" formControlName="phone" autocomplete="tel">
+        </label>
+        <label>
+          E-mail
+          <input type="email" formControlName="email" autocomplete="email">
+        </label>
+        <label>
+          Cidade/UF
+          <input type="text" formControlName="city" autocomplete="address-level2">
+        </label>
+        <label>
+          CEP *
+          <input type="text" formControlName="postalCode" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
+        </label>
+        <label>
+          Marca do veículo *
+          <select formControlName="vehicleMake" (change)="onMakeChange()" required>
+            <option value="">Selecione a marca</option>
+            @for (brand of brands; track brand) {
+              <option [value]="brand.name">{{ brand.name }}</option>
+            }
+            <option value="other">Outra marca</option>
+          </select>
+          @if (quoteForm.controls.vehicleMake.invalid && quoteForm.controls.vehicleMake.touched) {
+            <small class="field-error">Selecione a marca.</small>
+          }
+          @if (quoteForm.controls.postalCode.invalid && quoteForm.controls.postalCode.touched) {
+            <small class="field-error">Informe um CEP com 8 dígitos, com ou sem hífen.</small>
+          }
+          @if (quoteForm.controls.city.invalid && quoteForm.controls.city.touched) {
+            <small class="field-error">Informe a cidade com pelo menos 2 caracteres.</small>
+          }
+          @if (quoteForm.controls.email.invalid && quoteForm.controls.email.touched) {
+            <small class="field-error">Informe um e-mail válido.</small>
+          }
+          @if (quoteForm.controls.phone.invalid && quoteForm.controls.phone.touched) {
+            <small class="field-error">Informe um telefone com pelo menos 10 caracteres, incluindo o DDD.</small>
+          }
+          @if (quoteForm.controls.name.invalid && quoteForm.controls.name.touched) {
+            <small class="field-error">Informe seu nome com pelo menos 3 caracteres.</small>
+          }
+        </label>
+        @if (quoteForm.controls.vehicleMake.value === 'other') {
+          <label>
+            Informe a marca *
+            <input type="text" formControlName="otherMake" maxlength="120" required>
+          </label>
+        }
+        <label>
+          Modelo do veículo *
+          <select formControlName="vehicleModel" required>
+            <option value="">Selecione o modelo</option>
+            @for (model of models; track model) {
+              <option [value]="model.name">{{ model.name }}</option>
+            }
+            <option value="other">Outro modelo</option>
+          </select>
+          @if (quoteForm.controls.otherMake.invalid && quoteForm.controls.otherMake.touched) {
+            <small class="field-error">Informe a marca do veículo.</small>
+          }
+          @if (quoteForm.controls.vehicleModel.invalid && quoteForm.controls.vehicleModel.touched) {
+            <small class="field-error">Selecione o modelo.</small>
+          }
+        </label>
+        @if (quoteForm.controls.vehicleModel.value === 'other') {
+          <label>
+            Informe o modelo *
+            <input type="text" formControlName="otherModel" maxlength="120" required>
+          </label>
+        }
+        <label>
+          Padrão elétrico atual
+          <select formControlName="electricalSupplyType">
+            <option value="monophasic-110">Monofásico 110 V</option>
+            <option value="biphasic-220">Bifásico 220 V</option>
+            <option value="triphasic">Trifásico</option>
+            <option value="single-phase-380">Uma fase 380 V (220 V)</option>
+          </select>
+          @if (quoteForm.controls.otherModel.invalid && quoteForm.controls.otherModel.touched) {
+            <small class="field-error">Informe o modelo do veículo.</small>
+          }
+        </label>
+        <label>
+          Tipo de habitação
+          <select formControlName="propertyType">
+            <option value="residence">Residência</option>
+            <option value="condominium">Condomínio</option>
+            <option value="commercial">Comercial</option>
+          </select>
+        </label>
+        <label class="full">
+          Mensagem
+          <textarea formControlName="message" rows="4" placeholder="Conte onde será a instalação e qual veículo será carregado."></textarea>
+        </label>
+
+        @if (error()) {
+          <p class="form-error">{{ error() }}</p>
+        }
+        @if (submitted()) {
+          <p class="form-success">Orçamento recebido. Em breve entraremos em contato.</p>
+        }
+        <button type="submit" [disabled]="sending()">{{ sending() ? 'Enviando...' : 'Enviar para orçamento' }}</button>
+      </form>
+    </section>
+
+    <section id="empresa" class="company-section" aria-labelledby="company-title">
       <div>
-        <dt>Endereço</dt>
-        <dd>Rua Equador, 279 - Santa Cecília, Timóteo, MG. CEP 35.182-362.</dd>
+        <p class="eyebrow">Empresa</p>
+        <h2 id="company-title">Higgs Energia - Soluções em Engenharia Elétrica.</h2>
       </div>
-      <div>
-        <dt>Telefone</dt>
-        <dd><a href="tel:+5531989915158">(31) 9 8991-5158</a></dd>
-      </div>
-      <div>
-        <dt>Instagram</dt>
-        <dd>
-          <a href="https://www.instagram.com/higgsenergiaev.mg/" target="_blank" rel="noopener noreferrer">
-            @higgsenergiaev.mg
-          </a>
-        </dd>
-      </div>
-      <div>
-        <dt>Atendimento</dt>
-        <dd>Segunda a sexta, das 8h às 18h, em Timóteo, Coronel Fabriciano e Ipatinga.</dd>
-      </div>
-    </dl>
-  </section>
-</main>
+      <dl class="company-details">
+        <div>
+          <dt>CNPJ</dt>
+          <dd>41.607.271/0001-97</dd>
+        </div>
+        <div>
+          <dt>Endereço</dt>
+          <dd>Rua Equador, 279 - Santa Cecília, Timóteo, MG. CEP 35.182-362.</dd>
+        </div>
+        <div>
+          <dt>Telefone</dt>
+          <dd><a href="tel:+5531989915158">(31) 9 8991-5158</a></dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd>
+            <a href="https://www.instagram.com/higgsenergiaev.mg/" target="_blank" rel="noopener noreferrer">
+              @higgsenergiaev.mg
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Atendimento</dt>
+          <dd>Segunda a sexta, das 8h às 18h, em Timóteo, Coronel Fabriciano e Ipatinga.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
